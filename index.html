@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ed">
+  <title>Sunny Yadav — Software Developer</title>
+  <style>
+    :root { color-scheme:light; --page:#f2f8fb; --paper:#fff; --ink:#0F2854; --muted:#4988C4; --accent:#1C4D8D; --accent2:#4988C4; --line:#d8e8f1; --wave1:#1C4D8D; --wave2:#4988C4; --wave3:#78afd4; --wave4:#BDE8F5; }
+    :root[data-theme="dark"] { color-scheme:dark; --page:#000; --paper:#111; --ink:#f5f5f5; --muted:#aaa; --accent:#d5d5d5; --accent2:#888; --line:#333; --wave1:#34383d; --wave2:#555b62; --wave3:#777e86; --wave4:#a1a6ab; }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:34px; background:var(--page); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; transition:background .35s,color .35s; }
+    .profile { width:min(100%,1000px); min-height:440px; position:relative; display:grid; grid-template-columns:350px minmax(0,1fr); align-items:center; padding:34px 30px 34px 0; }
+    .info { position:relative; isolation:isolate; grid-column:1 / -1; grid-row:1; min-height:360px; margin-left:195px; padding:48px 48px 42px 180px; display:grid; grid-template-columns:minmax(0,1fr) 38px; align-content:center; column-gap:28px; background:color-mix(in srgb,var(--paper) 78%,transparent); border:1px solid color-mix(in srgb,var(--line) 80%,transparent); border-radius:0 72px 72px 0; box-shadow:0 20px 30px #1d20201c; backdrop-filter:blur(18px) saturate(135%); -webkit-backdrop-filter:blur(18px) saturate(135%); transition:background .35s,box-shadow .35s; animation:enter .75s cubic-bezier(.2,.8,.2,1) both; }
+    .info::after { content:""; position:absolute; z-index:0; inset:0; border-radius:inherit; pointer-events:none; opacity:.12; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E"); }
+    .copy,.side { position:relative; z-index:1; }
+    .portrait-panel { isolation:isolate; z-index:2; grid-column:1; grid-row:1; width:315px; height:380px; margin-left:8px; display:grid; place-items:center; padding:18px; position:relative; background:linear-gradient(145deg,var(--accent2),var(--accent)); border-radius:54px 42px 50px 55px; box-shadow:0 18px 32px #36282c30; transform:rotate(-1deg); transition:transform .35s; animation:panel-in .8s .1s both; }
+    .wave-card { position:absolute; inset:0; z-index:-1; border-radius:inherit; clip-path:url(#wave-card-shape); pointer-events:none; }
+    .wave-card--blue { background:var(--wave2); opacity:.72; transform:translateX(12px); }
+    .wave-card--sky { background:var(--wave3); opacity:.62; transform:translateX(24px); }
+    .wave-card--pale { background:var(--wave4); opacity:.72; transform:translateX(36px); }
+    .portrait-panel:hover { transform:rotate(0) translateY(-5px); }
+    .portrait { width:148px; height:148px; object-fit:cover; object-position:center; border-radius:50%; border:5px solid #ffffffa8; box-shadow:0 12px 26px #0003; transition:transform .35s; }
+    .portrait-panel:hover .portrait { transform:scale(1.06); }
+    .copy { grid-column:1; }
+    .eyebrow { margin:0 0 8px; color:var(--muted); font-size:.66rem; text-transform:uppercase; letter-spacing:.18em; }
+    h1 { margin:0; font-size:clamp(1.4rem,3vw,1.8rem); line-height:1.2; letter-spacing:-.035em; text-transform:uppercase; }
+    .role { margin:6px 0 19px; color:var(--muted); font-size:.72rem; }
+    .bio { max-width:310px; margin:0 0 18px; color:var(--muted); font-size:.76rem; line-height:1.7; }
+    h2 { margin:0 0 8px; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; }
+    .skills { display:flex; flex-wrap:wrap; gap:7px; }
+    .skill { padding:4px 10px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.68rem; transition:transform .2s,color .2s,border-color .2s; }
+    .skill:hover { transform:translateY(-3px); color:var(--accent); border-color:var(--accent); }
+    .side { grid-column:2; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .social { position:relative; width:26px; height:26px; display:grid; place-items:center; color:var(--ink); text-decoration:none; font-size:.85rem; font-weight:700; border-radius:50%; transition:transform .2s,color .2s,background .2s; }
+    .social::after { content:attr(aria-label); position:absolute; z-index:5; top:50%; right:calc(100% + 10px); padding:5px 9px; border-radius:7px; background:var(--ink); color:var(--paper); font-size:.65rem; font-weight:600; line-height:1.3; white-space:nowrap; opacity:0; pointer-events:none; transform:translate(4px,-50%); transition:opacity .18s,transform .18s; }
+    .social:hover::after,.social:focus-visible::after { opacity:1; transform:translate(0,-50%); }
+    .social svg { width:19px; height:19px; display:block; overflow:visible; }
+    .cv-link { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:8px 13px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); text-decoration:none; font-size:.72rem; font-weight:650; transition:background .2s,color .2s,transform .2s; }
+    .cv-link:hover { background:var(--accent); color:var(--paper); transform:translateY(-2px); }
+    .social:hover { transform:translateY(-3px) scale(1.12); color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); }
+    .theme { position:absolute; z-index:2; top:10px; right:16px; width:38px; height:38px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; background:var(--paper); color:var(--ink); font-size:1rem; cursor:pointer; transition:transform .2s,background .35s; }
+    .theme::after { content:attr(aria-label); position:absolute; top:50%; right:calc(100% + 10px); padding:5px 9px; border-radius:7px; background:var(--ink); color:var(--paper); font-size:.65rem; font-weight:600; line-height:1.3; white-space:nowrap; opacity:0; pointer-events:none; transform:translate(4px,-50%); transition:opacity .18s,transform .18s; }
+    .theme:hover::after,.theme:focus-visible::after { opacity:1; transform:translate(0,-50%); }
+    .theme:hover { transform:rotate(18deg) scale(1.08); }
+    .theme:focus-visible,.social:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    @keyframes enter { from { opacity:0; transform:translateX(20px) } to { opacity:1; transform:none } }
+    @keyframes panel-in { from { opacity:0; transform:translateX(-22px) rotate(-4deg) } to { opacity:1; transform:rotate(-1deg) } }
+    @media (max-width:680px) {
+      body { padding:24px 16px; }
+      .profile { width:min(100%,430px); display:flex; flex-direction:column; padding:0; }
+      .portrait-panel { width:100%; height:230px; margin:0 0 -56px; border-radius:38px 38px 48px 48px; }
+      .wave-card { clip-path:url(#wave-card-shape-mobile); }
+      .wave-card--blue { transform:translateY(7px); }
+      .wave-card--sky { transform:translateY(14px); }
+      .wave-card--pale { transform:translateY(21px); }
+      .portrait { width:125px; height:125px; }
+      .info { width:100%; min-height:0; margin:0; padding:82px 26px 28px; grid-template-columns:1fr 32px; column-gap:14px; border-radius:0 0 42px 42px; }
+      .theme { top:12px; right:12px; }
+      .side { gap:8px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+    <clipPath id="wave-card-shape" clipPathUnits="objectBoundingBox"><path d="M.2 0 C.09 0 0 .09 0 .2 L0 .8 C0 .91 .09 1 .2 1 L.78 1 C.9 1 1 .93 1 .82 C1 .75 .94 .72 .94 .59 C.94 .5 1 .47 1 .38 C1 .29 .94 .26 .94 .16 C.94 .08 .9 0 .78 0 Z"><animate attributeName="d" dur="4.4s" repeatCount="indefinite" values="M.2 0 C.09 0 0 .09 0 .2 L0 .8 C0 .91 .09 1 .2 1 L.78 1 C.9 1 1 .93 1 .82 C1 .75 .94 .72 .94 .59 C.94 .5 1 .47 1 .38 C1 .29 .94 .26 .94 .16 C.94 .08 .9 0 .78 0 Z;M.2 0 C.09 0 0 .09 0 .2 L0 .8 C0 .91 .09 1 .2 1 L.78 1 C.9 1 1 .93 1 .82 C1 .75 .91 .72 .91 .59 C.91 .5 1 .47 1 .38 C1 .29 .91 .26 .91 .16 C.91 .08 .9 0 .78 0 Z;M.2 0 C.09 0 0 .09 0 .2 L0 .8 C0 .91 .09 1 .2 1 L.78 1 C.9 1 1 .93 1 .82 C1 .75 .94 .72 .94 .59 C.94 .5 1 .47 1 .38 C1 .29 .94 .26 .94 .16 C.94 .08 .9 0 .78 0 Z"/></path></clipPath>
+    <clipPath id="wave-card-shape-mobile" clipPathUnits="objectBoundingBox"><path d="M.18 0 C.08 0 0 .08 0 .18 L0 .8 C0 .91 .08 1 .18 1 C.28 1 .3 .9 .4 .9 C.5 .9 .52 1 .62 1 C.72 1 .75 .9 .85 .9 C.93 .9 1 .94 1 .98 L1 .18 C1 .08 .92 0 .82 0 Z"><animate attributeName="d" dur="4.4s" repeatCount="indefinite" values="M.18 0 C.08 0 0 .08 0 .18 L0 .8 C0 .91 .08 1 .18 1 C.28 1 .3 .9 .4 .9 C.5 .9 .52 1 .62 1 C.72 1 .75 .9 .85 .9 C.93 .9 1 .94 1 .98 L1 .18 C1 .08 .92 0 .82 0 Z;M.18 0 C.08 0 0 .08 0 .18 L0 .8 C0 .91 .08 1 .18 1 C.28 1 .3 .86 .4 .86 C.5 .86 .52 1 .62 1 C.72 1 .75 .86 .85 .86 C.93 .86 1 .94 1 .98 L1 .18 C1 .08 .92 0 .82 0 Z;M.18 0 C.08 0 0 .08 0 .18 L0 .8 C0 .91 .08 1 .18 1 C.28 1 .3 .9 .4 .9 C.5 .9 .52 1 .62 1 C.72 1 .75 .9 .85 .9 C.93 .9 1 .94 1 .98 L1 .18 C1 .08 .92 0 .82 0 Z"/></path></clipPath>
+  </defs></svg>
+  <main class="profile" aria-label="Profile card for Sunny Yadav">
+    <div class="portrait-panel"><span class="wave-card wave-card--blue" aria-hidden="true"></span><span class="wave-card wave-card--sky" aria-hidden="true"></span><span class="wave-card wave-card--pale" aria-hidden="true"></span><img class="portrait" src="profile-pic.png" alt="Portrait of Sunny Yadav"></div>
+    <section class="info">
+      <div class="copy">
+        <p class="eyebrow">Developer profile</p>
+        <h1>Sunny Yadav</h1>
+        <p class="role">Software Developer</p>
+        <p class="bio">I enjoy building thoughtful, accessible digital experiences and turning ideas into useful products.</p>
+        <h2>Technical skills</h2>
+        <div class="skills"><span class="skill">React</span><span class="skill">Tailwind</span><span class="skill">Node</span></div>
+        <a class="cv-link" href="sunny-yadav-cv.pdf" download>↓ Download CV</a>
+      </div>
+      <nav class="side" aria-label="Social links">
+        <a class="social" href="mailto:ranjeetyadav31638@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Sunny Yadav" title="Email">✉</a>
+        <a class="social" href="https://www.linkedin.com/in/sunny-yadav-557676249" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+        <a class="social" href="https://github.com/Its-sunny69" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.82 2.8 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.62-2.8 5.65-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/></svg></a>
+        <a class="social" href="https://medium.com/@its-sunny69" target="_blank" rel="noopener noreferrer" aria-label="Medium" title="Medium">M</a>
+      </nav>
+    </section>
+    <button class="theme" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector('#theme-toggle');
+    toggle.addEventListener('click', () => {
+      const isDark = root.dataset.theme !== 'dark';
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      toggle.textContent = isDark ? '☀️' : '🌙';
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      toggle.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+    });
+  </script>
+</body>
+</html>
+
